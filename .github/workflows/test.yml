@@ -19,8 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         go:
-          - stable
-          - oldstable
+          - 'stable'
+          - 'oldstable'
 
     steps:
       - uses: actions/checkout@v7

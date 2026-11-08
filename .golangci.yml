@@ -1,5 +1,6 @@
 version: "2"
 run:
+  go: "1.26"
   modules-download-mode: readonly
 linters:
   enable:
@@ -23,10 +24,8 @@ linters:
     - goprintffuncname
     - gosec
     - grouper
-    - ireturn
     - makezero
     - misspell
-    - mnd
     - nakedret
     - nilerr
     - nilnil
@@ -36,6 +35,7 @@ linters:
     - predeclared
     - revive
     - rowserrcheck
+    - sloglint
     - sqlclosecheck
     - tparallel
     - unconvert
@@ -52,9 +52,6 @@ linters:
         - encoding/json.MarshalIndent
     errchkjson:
       report-no-exported: true
-    gosec:
-      excludes:
-        - G104
     govet:
       disable:
         - fieldalignment
@@ -62,14 +59,8 @@ linters:
     grouper:
       import-require-single-import: true
       import-require-grouping: true
-    mnd:
-      checks:
-        - argument
-        - case
-        - condition
-        - operation
-        - return
-        - assign
+    maintidx:
+      under: 100
     nolintlint:
       require-explanation: true
       require-specific: true
@@ -157,7 +148,7 @@ linters:
           disabled: false
         - name: flag-parameter
           severity: warning
-          disabled: true
+          disabled: false
         - name: function-result-limit
           arguments:
             - 3
@@ -241,8 +232,9 @@ linters:
         - name: unhandled-error
           arguments:
             - fmt.Printf
+            - crypto/rand.Read
           severity: warning
-          disabled: true
+          disabled: false
         - name: unnecessary-stmt
           severity: warning
           disabled: false
@@ -261,6 +253,10 @@ linters:
         - name: waitgroup-by-value
           severity: warning
           disabled: false
+    sloglint:
+      no-global: all
+      context: all
+      static-msg: true
     staticcheck:
       checks:
         - all
@@ -274,14 +270,11 @@ linters:
         - r *http.Request
         - h http.Handler
   exclusions:
-    generated: lax
+    generated: strict
     rules:
       - linters:
           - paralleltest
         text: does not use range value in test Run
-      - linters:
-          - goconst
-        path: example_.*_test\.go
     paths:
       - third_party$
       - builtin$
