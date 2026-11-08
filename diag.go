@@ -55,6 +55,9 @@ const (
 	// CodeRateLimited indicates that the request was refused because it
 	// exceeded a rate limit.
 	CodeRateLimited = "rate_limited"
+	// CodeUnexpected indicates that the field or parameter indicated is
+	// not expected as part of the request.
+	CodeUnexpected = "unexpected"
 )
 
 // Diagnostic supplies information about the API and its status to the caller.
